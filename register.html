@@ -42,18 +42,18 @@
     <p>Join us for the annual <strong>Shiv Jayanti 5K Run &amp; Walk</strong> — a community wellness event in honor of Chhatrapati Shivaji Maharaj. Walkers, runners, families, and kids are all welcome. Every registration supports Shivasya's community seva.</p>
 
     <div class="callout" style="margin:1.2rem 0">
-      <p style="margin:0 0 .3rem"><strong>Date:</strong> February 23, 2027 <span style="color:var(--muted)">(details to be confirmed)</span></p>
-      <p style="margin:0 0 .3rem"><strong>Location:</strong> Charlotte, NC</p>
+      <p style="margin:0 0 .3rem"><strong>Date:</strong> Saturday, February 20, 2027 &middot; 8:00 AM &ndash; 12:00 PM</p>
+      <p style="margin:0 0 .3rem"><strong>Location:</strong> Hindu Center of Charlotte, 7400 City View Dr, Charlotte, NC</p>
       <p style="margin:0 0 .3rem"><strong>Registration:</strong> $25 per participant</p>
       <p style="margin:0"><strong>Families welcome:</strong> you can register multiple participants in one checkout.</p>
     </div>
 
+    <h2 style="font-size:22px">What to have ready</h2>
+    <p>Registration takes a couple of minutes. For each participant you'll enter: name, email, phone, mailing address, t-shirt size, age group, and an emergency contact. Payment is handled securely at checkout.</p>
+
     <div id="reg-cta" style="margin:1.6rem 0">
       <span style="display:inline-block;background:var(--saffron-soft);color:var(--crimson-ink);font-weight:800;border-radius:20px;padding:.6rem 1.1rem">Online registration opens soon — check back shortly.</span>
     </div>
-
-    <h2 style="font-size:22px">What to have ready</h2>
-    <p>Registration takes a couple of minutes. For each participant you'll enter: name, email, phone, mailing address, t-shirt size, age group, and an emergency contact. Payment is handled securely at checkout.</p>
 
     <div class="callout" style="border-left-color:var(--crimson);margin-top:1.2rem">
       <p style="margin:0;font-size:14.5px"><strong>Participant waiver:</strong> By registering, each participant (or their guardian) acknowledges that participation is at their own risk and releases Shivasya Dhol Tasha Pathak of Carolinas and its partners from liability, and confirms that the information provided is accurate.</p>
@@ -101,14 +101,20 @@
 </footer>
 
 <script>
-/* To make registration live: paste the Zeffy form link below between the quotes. */
-var ZEFFY_URL = "";
+/* Zeffy registration. ZEFFY_URL = public form link; the embed form is shown inline below it. */
+var ZEFFY_URL = "https://www.zeffy.com/en-US/ticketing/shivjayanti-5k-walkrun";
+var ZEFFY_EMBED = "https://www.zeffy.com/embed/ticketing/shivjayanti-5k-walkrun";
 (function () {
   var box = document.getElementById('reg-cta');
   if (!box) return;
   if (ZEFFY_URL) {
-    box.innerHTML = '<a class="btn btn-primary" style="font-size:17px;padding:.9rem 1.9rem" href="' + ZEFFY_URL + '" target="_blank" rel="noopener">Register &amp; Pay &rarr;</a>'
-      + '<p style="color:var(--muted);font-size:13px;margin:.6rem 0 0">Opens our secure Zeffy registration form.</p>';
+    box.innerHTML =
+      '<a class="btn btn-primary" style="font-size:17px;padding:.9rem 1.9rem" href="' + ZEFFY_URL + '" target="_blank" rel="noopener">Register &amp; Pay &rarr;</a>'
+      + '<p style="color:var(--muted);font-size:13px;margin:.6rem 0 .2rem">The secure registration form is below — or open it in a new tab with the button above.</p>'
+      + '<div style="position:relative;width:100%;min-height:900px;margin-top:1rem;border:1px solid var(--line,#e7ddd0);border-radius:12px;overflow:hidden">'
+      + '<iframe title="Shiv Jayanti 5K Run &amp; Walk registration" src="' + ZEFFY_EMBED + '" '
+      + 'style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="payment" allowpaymentrequest allowtransparency="true"></iframe>'
+      + '</div>';
   }
 })();
 </script>
