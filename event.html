@@ -93,6 +93,7 @@
   html += '<h1 style="font-family:var(--serif);color:var(--crimson-ink);margin:.4rem 0 .2rem">' + esc(e.name) + '</h1>';
   html += '<p style="color:var(--muted);font-weight:700;margin:0 0 1.2rem">' + esc(e.date || e.year) + (e.location ? ' &middot; ' + esc(e.location) : '') + '</p>';
   if (e.description) html += '<p>' + esc(e.description) + '</p>';
+  if (e.registerUrl) html += '<p style="margin:1.3rem 0"><a class="btn btn-primary" href="' + encodeURI(e.registerUrl) + '">Register &amp; Pay &rarr;</a></p>';
   if (e.photos && e.photos.length) {
     html += '<div class="ev-gallery">' + e.photos.map(function (p) { return '<img src="' + encodeURI(p) + '" alt="' + esc(e.name) + '" loading="lazy">'; }).join('') + '</div>';
   } else {

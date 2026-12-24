@@ -40,6 +40,7 @@ window.SHIVASYA_EVENTS = [
     type: "other",
     location: "Charlotte, NC",
     description: "Our annual Shiv Jayanti 5K Run & Walk returns. Details coming soon.",
+    registerUrl: "register",
     photos: [],
     videos: []
   },
