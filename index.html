@@ -43,6 +43,9 @@
   </div>
 </section>
 
+<!-- Next featured event: filled from events.js, stays hidden when there is none -->
+<section class="next-event" id="next-event" aria-labelledby="next-event-name" hidden></section>
+
 <section>
   <div class="wrap content">
     <div class="eyebrow-dark">Who we are</div>
@@ -125,5 +128,36 @@
   </div>
   <div class="legal"><span class="jai">Jai Shivaji</span> &nbsp;&middot;&nbsp; Shivasya Dhol Tasha Pathak of Carolinas — Charlotte, NC &nbsp;&middot;&nbsp; 501(c)(3) nonprofit</div>
 </footer>
+
+<script src="events.js"></script>
+<script>
+(function () {
+  var box = document.getElementById('next-event');
+  var d = new Date();
+  var today = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  var e = (window.SHIVASYA_EVENTS || [])
+    .filter(function (x) { return x.featured && x.isoDate && x.isoDate >= today; })
+    .sort(function (a, b) { return a.isoDate.localeCompare(b.isoDate); })[0];
+  if (!box || !e) return;
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]); }); }
+  var p = e.isoDate.split('-').map(Number);
+  var day = new Date(p[0], p[1] - 1, p[2]);
+  var month = day.toLocaleDateString('en-US', { month: 'short' });
+  var weekday = day.toLocaleDateString('en-US', { weekday: 'long' });
+  var details = 'event?id=' + encodeURIComponent(e.id);
+  var facts = [weekday + ', ' + e.date + (e.time ? ', ' + e.time : ''), e.location, e.price].filter(Boolean);
+  box.innerHTML = '<div class="wrap"><div class="ne-card">'
+    + '<div class="ne-date" aria-hidden="true"><span>' + esc(month) + '</span><b>' + p[2] + '</b><span>' + p[0] + '</span></div>'
+    + '<div class="ne-body"><div class="eyebrow-dark">Next event</div>'
+    + '<h2 id="next-event-name">' + esc(e.name) + '</h2>'
+    + (e.description ? '<p>' + esc(e.description) + '</p>' : '')
+    + '<ul>' + facts.map(function (f) { return '<li>' + esc(f) + '</li>'; }).join('') + '</ul></div>'
+    + '<div class="ne-actions">'
+    + (e.registerUrl ? '<a class="btn btn-primary" href="' + encodeURI(e.registerUrl) + '">Register now</a>' : '')
+    + '<a class="ne-more" href="' + details + '">Event details &rarr;</a></div>'
+    + '</div></div>';
+  box.hidden = false;
+})();
+</script>
 </body>
 </html>

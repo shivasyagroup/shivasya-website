@@ -14,6 +14,11 @@
     description optional paragraph
     photos      optional list of image paths, e.g. ["assets/events/<id>/1.jpg"]
     videos      optional list of YouTube links
+    featured    optional true. Shows the event in the banner on the home page until
+                its isoDate passes (needs isoDate). If several, the soonest one shows.
+    time        optional, e.g. "8:00 AM – 12:00 PM" (home page banner)
+    price       optional, e.g. "$25 per participant" (home page banner)
+    registerUrl optional registration page; adds a Register button
 
   Newest events sort to the top automatically (by year; within a year, array order).
 */
@@ -39,7 +44,10 @@ window.SHIVASYA_EVENTS = [
     name: "Shiv Jayanti 5K Run & Walk",
     type: "other",
     location: "Hindu Center of Charlotte, 7400 City View Dr, Charlotte, NC",
-    description: "Our annual Shiv Jayanti 5K Run & Walk returns. Details coming soon.",
+    description: "Our annual community run and walk in honor of Chhatrapati Shivaji Maharaj. Walkers, runners, families, and kids are all welcome.",
+    featured: true,
+    time: "8:00 AM – 12:00 PM",
+    price: "$25 per participant",
     registerUrl: "register",
     photos: [],
     videos: []
